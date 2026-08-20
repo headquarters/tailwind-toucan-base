@@ -1,6 +1,6 @@
 # @crowdstrike/tailwind-toucan-base
 
-A Tailwind preset that provides the base styles for CrowdStrike's Toucan design system.
+A Tailwind CSS theme that provides the base styles for CrowdStrike's Toucan design system.
 
 ## Usage
 
@@ -12,28 +12,29 @@ npm install @crowdstrike/tailwind-toucan-base
 pnpm add @crowdstrike/tailwind-toucan-base
 ```
 
-### Tailwind
+### Tailwind (v4+)
 
-_Note_: This preset is presently only tested with Tailwind v2
+_Note_: as of v6, this package requires [Tailwind CSS v4](https://tailwindcss.com/blog/tailwindcss-v4) or later, and is CSS-first rather than a JS preset. If you're on Tailwind v3, use the [`@crowdstrike/tailwind-toucan-base` v5.x line](https://github.com/CrowdStrike/tailwind-toucan-base/tree/v5) instead.
 
-```js
-// tailwind.config.js
+Import the theme ahead of your own source files, in your app's own CSS entrypoint:
 
-module.exports = {
-  presets: [require('@crowdstrike/tailwind-toucan-base')],
-  extends: {
-    // your customizations here
-  }
-};
+```css
+/* app.css */
+@import "tailwindcss";
+@import "@crowdstrike/tailwind-toucan-base/theme";
 ```
+
+Tailwind then scans your app's own markup and generates exactly the utilities you use (`bg-surface-base`, `type-md`, `hover:bg-primary-hover`, ...) against the Toucan design tokens and component classes -- no safelist required, since your build has real source files to scan.
 
 ### CSS `@import`
 
-If your packager supports importing styles directly from an npm package, the Toucan styles are pre-built and can be imported at:
+If your packager supports importing styles directly from an npm package, a prebuilt Toucan stylesheet is also available:
 
 ```css
 @import "@crowdstrike/tailwind-toucan-base";
 ```
+
+This prebuilt CSS is intentionally scoped to theme variables (the `--*` custom properties, `.theme-dark`/`.theme-light`/`.theme-mezzanine`) plus Toucan's component classes (`.type-*`, `.interactive-*`, `.focusable`, `.textbox`, `.textarea`, `.clamp-*`) -- it does **not** include general Tailwind utilities like `bg-*`, `text-*`, `p-*`, or `flex`. There's no markup for a no-build-step CDN artifact to scan, so (unlike the old v3 preset's approach of shipping every utility × every variant) nothing is pre-generated speculatively. If you need utility classes and don't have your own Tailwind build, use the `./theme` import above instead.
 
 ### CDN Usage
 
@@ -45,37 +46,14 @@ Here as an example with JSDelivr
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@crowdstrike/tailwind-toucan-base/toucan.css">
 ```
 
-## Previewing the config locally
+## Previewing locally
 
 ```bash
 pnpm start
 ```
-which is an alias for:
-
-```bash
-pnpm run build:preview
-npx http-server ./dist
-```
+which builds everything and serves `./dist` (a copy of `manual-test.html`, alongside the built `toucan.css`) at `http://localhost:8080`. `manual-test.html` can also be opened directly after `pnpm build`, without a server.
 
 Note that changes to `src` or `build` scripts will require re-running `pnpm start`.
-
-## Previewing manual tests locally
-
-```bash
-pnpm build
-```
-
-then, open the `manual-test.html`
-```bash
-firefox ./manual-test.html
-```
-
-Or, along with the tailwind-preview
-```bash
-pnpm start
-```
-
-and visit `http://localhost:8080/manual`
 
 ## Importing colors and shadows from Figma
 

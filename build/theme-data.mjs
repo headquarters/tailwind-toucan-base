@@ -26,10 +26,16 @@ async function build() {
       // Strict type for the themes.json structure
       interface ThemeData ${JSON.stringify(json, null, 2)}
 
-      // Full Built CSS
+      // Full Built CSS -- the "." export; a prebuilt, no-build-step drop-in
+      declare module '@crowdstrike/tailwind-toucan-base';
       declare module '@crowdstrike/tailwind-toucan-base/index.css';
       declare module '@crowdstrike/tailwind-toucan-base/toucan.css';
 
+      // Source theme -- the "./theme" export; for apps running their own
+      // Tailwind v4 build. @import this ahead of your own source files:
+      //   @import "tailwindcss";
+      //   @import "@crowdstrike/tailwind-toucan-base/theme";
+      declare module '@crowdstrike/tailwind-toucan-base/theme';
 
       // Raw Theme JSON -- also available as theme-data.js
       declare module '@crowdstrike/tailwind-toucan-base/themes' {
@@ -38,9 +44,6 @@ async function build() {
       declare module '@crowdstrike/tailwind-toucan-base/themes.json' {
         export = ThemeData;
       }
-
-      // Tailwind Config
-      declare module '@crowdstrike/tailwind-toucan-base';
 
       declare module '@crowdstrike/tailwind-toucan-base/theme-data' {
         /**

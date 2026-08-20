@@ -1,0 +1,59 @@
+/*
+ * Ported from src/plugins/form-fields.js as direct CSS (not `@apply`) since
+ * every declaration here was already a literal `var(--*)` reference, not a
+ * `theme()` lookup or a Tailwind utility -- there's nothing for `@apply` to
+ * buy here.
+ *
+ * `var(--border-radius)` is a pre-existing bug carried forward unchanged:
+ * that custom property is referenced here but never defined anywhere in
+ * this package (not in variables.css, not in themes.json). It currently
+ * computes to the browser's initial `border-radius` (0) unless a consuming
+ * app happens to define `--border-radius` itself. Left as-is rather than
+ * silently "fixing" it with a guessed value, since that would be an
+ * unreviewed visual change for any consumer currently relying on the
+ * existing (buggy) behavior.
+ */
+@layer components {
+  .textbox {
+    background-color: var(--overlay-1);
+    border-radius: var(--border-radius);
+    box-shadow: inset 0 0 0 1px var(--lines-dark), var(--elevation-inner-md);
+    color: var(--titles-and-attributes);
+    display: block;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    padding: var(--space-1) var(--space-2);
+    width: 100%;
+  }
+  .textbox:focus {
+    /* TODO: share with definition of boxShadow: shadow-focus-outline */
+    box-shadow: inset 0 0 0 2px var(--focus);
+    outline: 0;
+  }
+  .textbox::placeholder {
+    color: var(--disabled);
+  }
+
+  .textarea {
+    background-color: var(--overlay-1);
+    border-radius: var(--border-radius);
+    box-shadow: inset 0 0 0 1px var(--lines-dark), var(--elevation-inner-md);
+    color: var(--titles-and-attributes);
+    display: block;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    padding: var(--space-1) var(--space-2);
+    width: 100%;
+    min-height: 150px;
+    resize: vertical;
+  }
+  .textarea:focus {
+    box-shadow: inset 0 0 0 2px var(--focus);
+    outline: 0;
+  }
+  .textarea::placeholder {
+    color: var(--disabled);
+  }
+}

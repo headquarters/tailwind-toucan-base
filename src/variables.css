@@ -1,0 +1,77 @@
+/*
+ * `--space-*` is public API: consuming apps reference `var(--space-2)`
+ * directly, and src/components/form-fields.css uses `var(--space-1)` /
+ * `var(--space-2)` itself.
+ *
+ * In Tailwind v3, src/plugins/variables.js derived these by iterating
+ * `theme('space')` at build time -- Tailwind's own spacing scale, which was
+ * enumerable because v3's scale was a fixed, finite object. v4's spacing
+ * scale is dynamic (`--spacing: 0.25rem`, with any multiple valid via
+ * calc()), so there's nothing to iterate anymore -- the scale below is
+ * Tailwind's own v3 default spacing scale, made explicit.
+ *
+ * `@theme static` (rather than plain `@theme`) forces every one of these to
+ * be emitted regardless of whether a `space-*`/`p-*`/`m-*`/etc. utility
+ * actually uses it -- required since consumers read the custom properties
+ * directly, not just through generated utility classes.
+ */
+@theme static {
+  --space-0: calc(var(--spacing) * 0);
+  --space-px: 1px;
+  --space-0\.5: calc(var(--spacing) * 0.5);
+  --space-1: calc(var(--spacing) * 1);
+  --space-1\.5: calc(var(--spacing) * 1.5);
+  --space-2: calc(var(--spacing) * 2);
+  --space-2\.5: calc(var(--spacing) * 2.5);
+  --space-3: calc(var(--spacing) * 3);
+  --space-3\.5: calc(var(--spacing) * 3.5);
+  --space-4: calc(var(--spacing) * 4);
+  --space-5: calc(var(--spacing) * 5);
+  --space-6: calc(var(--spacing) * 6);
+  --space-7: calc(var(--spacing) * 7);
+  --space-8: calc(var(--spacing) * 8);
+  --space-9: calc(var(--spacing) * 9);
+  --space-10: calc(var(--spacing) * 10);
+  --space-11: calc(var(--spacing) * 11);
+  --space-12: calc(var(--spacing) * 12);
+  --space-14: calc(var(--spacing) * 14);
+  --space-16: calc(var(--spacing) * 16);
+  --space-20: calc(var(--spacing) * 20);
+  --space-24: calc(var(--spacing) * 24);
+  --space-28: calc(var(--spacing) * 28);
+  --space-32: calc(var(--spacing) * 32);
+  --space-36: calc(var(--spacing) * 36);
+  --space-40: calc(var(--spacing) * 40);
+  --space-44: calc(var(--spacing) * 44);
+  --space-48: calc(var(--spacing) * 48);
+  --space-52: calc(var(--spacing) * 52);
+  --space-56: calc(var(--spacing) * 56);
+  --space-60: calc(var(--spacing) * 60);
+  --space-64: calc(var(--spacing) * 64);
+  --space-72: calc(var(--spacing) * 72);
+  --space-80: calc(var(--spacing) * 80);
+  --space-96: calc(var(--spacing) * 96);
+}
+
+/*
+ * Falcon-app layout variables, ported verbatim from
+ * src/plugins/variables.js's FALCON_VARIBALES constant. Not derived from
+ * themes.json -- these are fixed layout constants, not design tokens.
+ */
+@layer base {
+  :root {
+    --side-nav-width-collapsed: 122px;
+    --side-nav-width-expanded: 247px;
+
+    --tab-list-height: 40px;
+    --tab-height: 40px;
+    --tab-border-radius: 8px;
+
+    --process-offset-top: 40px;
+
+    --default-animation-duration: 125ms;
+    --default-animation-timing-function: ease-out;
+
+    --default-animation-settings: var(--default-animation-duration) var(--default-animation-timing-function);
+  }
+}

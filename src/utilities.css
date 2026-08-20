@@ -1,0 +1,94 @@
+/*
+ * Custom utilities with no corresponding v4 `@theme` namespace.
+ *
+ * z-index: `--z-index-*` IS a real v4 theme namespace, which makes it a
+ * trap here, not a convenience. These names already reference
+ * `var(--z-index-<name>)` (Falcon-app-supplied custom properties, not
+ * Toucan tokens) -- mapping that through `@theme` would produce
+ * `--z-index-tooltip: var(--z-index-tooltip)`, a self-referential custom
+ * property that's invalid at computed-value time, silently breaking every
+ * `z-*` utility. `@theme inline` does not save this case, because the var()
+ * name equals the theme key itself. `@utility` sidesteps the collision
+ * entirely. Ported from the `zIndex` key in the old tailwind.config.js;
+ * the name/var mismatch on the last entry (`search-results-navigation` /
+ * `--z-index-navigation-search`) is intentional and preserved verbatim.
+ */
+@utility z-flash-messages {
+  z-index: var(--z-index-flash-messages);
+}
+@utility z-overlay {
+  z-index: var(--z-index-overlay);
+}
+@utility z-overlay-loader {
+  z-index: var(--z-index-overlay-loader);
+}
+@utility z-tooltip {
+  z-index: var(--z-index-tooltip);
+}
+@utility z-popover-sticky {
+  z-index: var(--z-index-popover-sticky);
+}
+@utility z-popover {
+  z-index: var(--z-index-popover);
+}
+@utility z-skip-to-content {
+  z-index: var(--z-index-skip-to-content);
+}
+@utility z-tablist {
+  z-index: var(--z-index-tablist);
+}
+@utility z-tabpanel {
+  z-index: var(--z-index-tabpanel);
+}
+@utility z-tabpanel-scrim {
+  z-index: var(--z-index-tabpanel-scrim);
+}
+@utility z-template-head {
+  z-index: var(--z-index-template-head);
+}
+@utility z-template-main-head-sticky {
+  z-index: var(--z-index-template-main-head-sticky);
+}
+@utility z-template-main-head {
+  z-index: var(--z-index-template-main-head);
+}
+@utility z-template-main {
+  z-index: var(--z-index-template-main);
+}
+@utility z-search-results-navigation {
+  z-index: var(--z-index-navigation-search);
+}
+
+/*
+ * flex-2/3/4: v4's bare `flex-<number>` is dynamic (`flex: 2`), which is
+ * NOT byte-identical to v3's `flex: 2 2 0%` (shrink factor differs, 1 vs
+ * 2). Defined explicitly here for exact parity with the old config.
+ */
+@utility flex-2 {
+  flex: 2 2 0%;
+}
+@utility flex-3 {
+  flex: 3 3 0%;
+}
+@utility flex-4 {
+  flex: 4 4 0%;
+}
+
+/*
+ * padding.unset had no v4 `--padding-*`/`--spacing-*` namespace path
+ * (`unset` isn't a length), so it's a one-off utility.
+ */
+@utility p-unset {
+  padding: unset;
+}
+
+/*
+ * Not ported -- already covered natively by Tailwind v4, confirmed against
+ * the real compiler:
+ *   - cursor.col-resize   → `cursor-col-resize` is now a built-in utility
+ *   - rotate['-5']         → `-rotate-5` already works (dynamic value)
+ *   - width['max-content'] → `w-max` already resolves to `max-content`
+ *   - inset['1/2']         → handled via the `--inset-1\/2` theme key in
+ *                            src/theme.css instead (a real namespace, no
+ *                            @utility needed)
+ */

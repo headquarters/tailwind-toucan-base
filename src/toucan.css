@@ -1,0 +1,23 @@
+/*
+ * The Toucan theme -- Tailwind v4's equivalent of the old v3 JS preset.
+ *
+ * Deliberately does NOT `@import "tailwindcss"` itself: the consuming app
+ * does that in its own entry CSS, ahead of this import, e.g.:
+ *
+ *   @import "tailwindcss";
+ *   @import "@crowdstrike/tailwind-toucan-base/theme";
+ *
+ * Tailwind then scans the app's own source files and generates exactly the
+ * utilities it actually uses -- no safelist required. See the CDN build
+ * (build/input.css) for the separate no-build-step artifact, which layers
+ * this same file underneath a generated safelist instead.
+ */
+@import './theme.css';
+@import './themes.css';
+@import './variables.css';
+@import './utilities.css';
+
+@import './components/typography.css';
+@import './components/interaction.css';
+@import './components/form-fields.css';
+@import './components/line-clamp.css';

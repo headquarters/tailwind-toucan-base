@@ -11,13 +11,33 @@
 
       <link rel="stylesheet" href="./toucan.css">
 
+      <!--
+        This prebuilt CSS is intentionally scoped to theme variables +
+        Toucan component classes -- it does not include general utilities
+        (bg-*, text-*, p-*, m-*, ...), since there's no markup for a
+        no-content-scan CDN build to generate them from. Apps running their
+        own Tailwind v4 build (the `./theme` export) get those utilities
+        generated from their real markup instead. This page uses the same
+        `var(--*)` custom properties directly to demonstrate the theme
+        switch without depending on utilities this build doesn't ship.
+      -->
+      <style>
+        body {
+          background-color: var(--ground-floor);
+          color: var(--body-and-labels);
+          padding: 1rem;
+        }
+        hr {
+          margin-block: 1rem;
+        }
+      </style>
     </head>
-    <body class="theme-light bg-ground-floor text-body-and-labels p-4">
+    <body class="theme-light">
       <label id='theme-switcher'>
         Dark Mode?
         <input type="checkbox">
       </label>
-      <hr class="my-4">
+      <hr>
 
       <fieldset>
         <legend>.textbox</legend>

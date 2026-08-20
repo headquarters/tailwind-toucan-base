@@ -5,6 +5,8 @@ node_modules/
 /toucan.css
 /index.css
 src/theme-data.js
+src/theme.css
+src/themes.css
 index.d.ts
 /coverage/
 /tests/coverage/

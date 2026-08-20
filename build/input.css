@@ -1,9 +1,13 @@
-
-@tailwind base;
-
-@tailwind components;
-
-@tailwind utilities;
+/*
+ * `source(none)` disables Tailwind v4's automatic content-detection scan.
+ * Without it, this build would auto-discover and generate utilities for
+ * *any* class name found anywhere in this repo (manual-test.html, README,
+ * test fixtures, ...) -- non-deterministic and exactly what the old v3
+ * `content: [{ raw: ' ' }]` config existed to prevent. This artifact is
+ * intentionally scoped to theme variables + Toucan component classes only.
+ */
+@import "tailwindcss" source(none);
+@import "../src/toucan.css";
 
 @layer base {
   html {

@@ -1,0 +1,114 @@
+/*
+ * Ported from src/plugins/interaction.js. Kept as `@apply` (rather than
+ * direct CSS) since every utility referenced here resolves cleanly against
+ * the `@theme inline` color/shadow tokens in src/theme.css -- verified
+ * against the real v4 compiler; ring utilities in particular compose
+ * correctly with our color vars despite v4 changing ring's *defaults*
+ * (width 3px→1px, color blue-500→currentColor), because every usage below
+ * sets both explicitly and never relies on the bare `ring`/`ring-offset`
+ * defaults.
+ *
+ * Two fixes from the v3 source, both required (not optional) for v4:
+ *   - `outline-none` → `outline-hidden`. v4's `outline-none` now means
+ *     `outline-style: none` *only* (no longer suppresses the focus ring
+ *     visually where forced-colors is active); `outline-hidden` is the v4
+ *     name for what v3's `outline-none` did.
+ *   - `bg-opacity-0` → dropped entirely (not translated to `bg-transparent/0`).
+ *     It's removed in v4, and it was dead code in v3 to begin with: it only
+ *     appeared on `.interactive-link:hover`, which already has
+ *     `background-color: transparent` from the base `.interactive-link`
+ *     rule (`bg-transparent`) -- there was no non-zero background opacity
+ *     for it to zero out.
+ */
+@layer components {
+  .focusable {
+    @apply ring-ground-floor ring-inset ring-offset-2 ring-offset-focus;
+  }
+  .focusable:focus {
+    @apply outline-hidden;
+  }
+  .focusable:focus-visible {
+    @apply ring-2;
+  }
+  .focusable-destructive {
+    @apply ring-offset-destructive-pressed;
+  }
+  .focusable-outer {
+    @apply ring-offset-ground-floor ring-offset-1 ring-focus;
+  }
+  .focusable-outer:focus {
+    @apply outline-hidden;
+  }
+  .focusable-outer:focus-visible {
+    @apply ring-2;
+  }
+
+  .interactive-normal {
+    @apply bg-normal-idle shadow-base text-text-and-icons;
+  }
+  .interactive-normal:not(.interactive-disabled):hover {
+    @apply bg-normal-hover shadow-md;
+  }
+  .interactive-normal:not(.interactive-disabled):focus-visible {
+    @apply bg-normal-hover;
+  }
+  .interactive-normal:not(.interactive-disabled):active {
+    @apply bg-normal-pressed shadow-inner-md;
+  }
+
+  .interactive-primary {
+    @apply bg-primary-idle shadow-base text-ground-floor;
+  }
+  .interactive-primary:not(.interactive-disabled):focus-visible {
+    @apply bg-primary-hover;
+  }
+  .interactive-primary:not(.interactive-disabled):hover {
+    @apply bg-primary-hover shadow-md;
+  }
+  .interactive-primary:not(.interactive-disabled):active {
+    @apply bg-primary-pressed shadow-inner-md;
+  }
+
+  .interactive-destructive {
+    @apply bg-destructive-idle shadow-base text-destructive-pressed;
+  }
+  .interactive-destructive:not(.interactive-disabled):focus-visible {
+    @apply bg-destructive-hover text-ground-floor;
+  }
+  .interactive-destructive:not(.interactive-disabled):hover {
+    @apply shadow-md bg-destructive-hover text-ground-floor;
+  }
+  .interactive-destructive:not(.interactive-disabled):active {
+    @apply bg-destructive-pressed text-ground-floor shadow-inner-md;
+  }
+
+  .interactive-link {
+    @apply bg-transparent text-primary-idle;
+  }
+  .interactive-link:not(.interactive-disabled):hover {
+    @apply text-primary-hover;
+  }
+  .interactive-link:not(.interactive-disabled):active {
+    @apply text-primary-pressed;
+  }
+
+  .interactive-quiet {
+    @apply bg-transparent text-text-and-icons;
+  }
+  .interactive-quiet:not(.interactive-disabled):focus-visible {
+    @apply bg-normal-hover;
+  }
+  .interactive-quiet:not(.interactive-disabled):hover {
+    @apply bg-normal-hover shadow-md;
+  }
+  .interactive-quiet:not(.interactive-disabled):active {
+    @apply bg-normal-pressed shadow-inner-md;
+  }
+
+  .interactive-disabled {
+    @apply bg-overlay-1 cursor-default shadow-none text-disabled;
+  }
+  .interactive-quiet.interactive-disabled {
+    @apply bg-transparent;
+  }
+}
